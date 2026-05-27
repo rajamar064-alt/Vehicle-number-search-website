@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vehicle Info Demo</title>
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+  <style>
+    body {
+      background: #f1f1f1;
+      font-family: Arial, sans-serif;
+    }
+
+    .main-box {
+      max-width: 700px;
+      margin: 60px auto;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .search-box input {
+      border-radius: 8px;
+    }
+
+    .card {
+      border-radius: 12px;
+      margin-top: 20px;
+      display: none;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="w3-card-4 w3-white main-box">
+
+    <div class="w3-container w3-blue w3-center w3-padding-32">
+      <h2>Uttar Pradesh Vehicle Information Portal</h2>
+      <p>Demo Vehicle Verification System (Educational Project)</p>
+    </div>
+
+    <div class="w3-container w3-padding-32 search-box">
+      <label><b>Enter Vehicle Number</b></label>
+      <input class="w3-input w3-border w3-margin-top" 
+             type="text" 
+             id="vehicleNumber" 
+             placeholder="Example: UP32AB1234">
+
+      <button class="w3-button w3-blue w3-margin-top w3-round-large w3-block"
+              onclick="searchVehicle()">
+        Search Vehicle
+      </button>
+
+      <div id="error" class="w3-panel w3-red w3-round error-msg">
+        <p>Vehicle not found in demo database.</p>
+      </div>
+
+      <div id="resultCard" class="w3-card w3-padding card w3-light-grey">
+        <div class="w3-row-padding">
+
+          <div class="w3-twothird">
+            <h3 class="w3-text-blue">Owner Details</h3>
+
+            <p><b>Owner Name:</b> <span id="ownerName"></span></p>
+            <p><b>City:</b> <span id="city"></span></p>
+            <p><b>Age:</b> <span id="age"></span></p>
+            <p><b>Vehicle Type:</b> <span id="vehicleType"></span></p>
+            <p><b>Vehicle Number:</b> <span id="number"></span></p>
+          </div>
+
+          <div class="w3-third w3-center">
+            <img id="profileImage"
+                 src=""
+                 alt="Owner Profile"
+                 style="width:140px;height:140px;border-radius:50%;object-fit:cover;border:4px solid #2196F3;margin-top:10px;">
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // Demo database (fake/sample data only)
+    const vehicleDatabase = {
+      "UP32AB1234": {
+        owner: "Rahul Sharma",
+        city: "Lucknow",
+        age: 28,
+        vehicleType: "Car",
+        profile: "https://randomuser.me/api/portraits/men/32.jpg"
+      },
+      "DL01CD5678": {
+        owner: "Aman Verma",
+        city: "Delhi",
+        age: 35,
+        vehicleType: "SUV",
+        profile: "https://randomuser.me/api/portraits/men/45.jpg"
+      },
+      "MH12XY9999": {
+        owner: "Priya Singh",
+        city: "Pune",
+        age: 24,
+        vehicleType: "Sedan",
+        profile: "https://randomuser.me/api/portraits/women/65.jpg"
+      }
+    };
+
+    function searchVehicle() {
+      const input = document.getElementById("vehicleNumber").value.toUpperCase().trim();
+
+      const resultCard = document.getElementById("resultCard");
+      const errorBox = document.getElementById("error");
+
+      if (vehicleDatabase[input]) {
+        const data = vehicleDatabase[input];
+
+        document.getElementById("ownerName").innerText = data.owner;
+        document.getElementById("city").innerText = data.city;
+        document.getElementById("age").innerText = data.age;
+        document.getElementById("vehicleType").innerText = data.vehicleType;
+        document.getElementById("number").innerText = input;
+        document.getElementById("profileImage").src = data.profile;
+
+        resultCard.style.display = "block";
+        errorBox.style.display = "none";
+      } else {
+        resultCard.style.display = "none";
+        errorBox.style.display = "block";
+      }
+    }
+  </script>
+
+</body>
+</html>
